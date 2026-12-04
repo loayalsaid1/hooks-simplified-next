@@ -1,6 +1,7 @@
 "use client";
 
-import { useContext, useEffect, useState } from "react";
+import { useContext } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { hookContext } from "./MainHooksComponent";
 import SourceCodeFile from "./SourceCodeFile";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -28,29 +29,17 @@ export default function HookCode() {
 }
 
 function HookSourceFiles({ hookName }: { hookName: string }) {
-	const [files, setFiles] = useState<SourceFile[] | null>(null);
-	const [error, setError] = useState(false);
+	const { data, isPending, isError } = useQuery({
+		queryKey: ["hook-source", hookName],
+		queryFn: async () => {
+			const res = await fetch(`/api/hook-source?hook=${encodeURIComponent(hookName)}`);
+			if (!res.ok) throw new Error("Failed to load source");
+			return res.json() as Promise<{ files: SourceFile[] }>;
+		},
+	});
 
-	useEffect(() => {
-		let cancelled = false;
-		fetch(`/api/hook-source?hook=${encodeURIComponent(hookName)}`)
-			.then((res) => {
-				if (!res.ok) throw new Error("Failed to load source");
-				return res.json();
-			})
-			.then((data: { files: SourceFile[] }) => {
-				if (!cancelled) setFiles(data.files);
-			})
-			.catch(() => {
-				if (!cancelled) setError(true);
-			});
-		return () => {
-			cancelled = true;
-		};
-	}, [hookName]);
-
-	if (error) return <p>Error Loading Files</p>;
-	if (!files) return <p>Loading...</p>;
+	if (isError) return <p>Error Loading Files</p>;
+	if (isPending || !data) return <p>Loading...</p>;
 
 	return (
 		<Card>
@@ -58,7 +47,7 @@ function HookSourceFiles({ hookName }: { hookName: string }) {
 				<CardTitle>Source files</CardTitle>
 			</CardHeader>
 			<CardContent className="flex flex-col gap-4">
-				{files.map((file) => (
+				{data.files.map((file) => (
 					<SourceCodeFile key={file.name} fileName={file.name} content={file.content} />
 				))}
 			</CardContent>

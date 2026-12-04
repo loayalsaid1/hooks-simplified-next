@@ -1,54 +1,34 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 import { nightOwl } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 export default function HookNotesContent({ hookName }: { hookName: string }) {
-	const [isNotFound, setIsNotFound] = useState(false);
-	const [hookNotes, setHookNotes] = useState<string | null>(null);
-	const [loading, setLoading] = useState(true);
-	const [error, setError] = useState(false);
+	const { data, isPending, isError } = useQuery({
+		queryKey: ["hook-notes", hookName],
+		queryFn: async () => {
+			const res = await fetch(`/notes/${encodeURIComponent(hookName)}.txt`);
+			if (res.status === 404) return null;
+			if (!res.ok) throw new Error("Failed to load notes");
+			return res.text();
+		},
+	});
 
-	useEffect(() => {
-		let cancelled = false;
-		fetch(`/notes/${encodeURIComponent(hookName)}.txt`)
-			.then((res) => {
-				if (res.ok) return res.text();
-				if (res.status === 404) {
-					setIsNotFound(true);
-					return null;
-				}
-				throw new Error("Failed to load notes");
-			})
-			.then((text) => {
-				if (!cancelled && text !== null) setHookNotes(text);
-			})
-			.catch(() => {
-				if (!cancelled) setError(true);
-			})
-			.finally(() => {
-				if (!cancelled) setLoading(false);
-			});
-		return () => {
-			cancelled = true;
-		};
-	}, [hookName]);
-
-	if (isNotFound) {
+	if (isError) return <p>Something went wrong when loading the notes</p>;
+	if (isPending) return <p>Loading...</p>;
+	if (data === null) {
 		return (
 			<p>
 				<small>(Either I didn&apos;t add the notes yet for {hookName}.. or I added comments to the code )</small>
 			</p>
 		);
 	}
-	if (loading) return <p>Loading...</p>;
-	if (error) return <p>Something went wrong when loading the notes</p>;
-	if (hookNotes === null) return null;
+	if (data === undefined) return null;
 
 	return (
 		<SyntaxHighlighter language="markdown" style={nightOwl}>
-			{hookNotes}
+			{data}
 		</SyntaxHighlighter>
 	);
 }
