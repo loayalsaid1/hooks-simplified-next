@@ -38,3 +38,29 @@
 	padding: 0.75em 1.25em;
 	font-weight: 600;
 }
+
+/* Form controls inside demos — Tailwind's preflight strips their default
+   background/color, leaving invisible inputs on the dark theme. */
+#demo input,
+#demo select,
+#demo textarea {
+	padding: 0.4em 0.6em;
+	border: 1px solid rgba(255, 255, 255, 0.2);
+	border-radius: 6px;
+	background: rgba(255, 255, 255, 0.08);
+	color: #e0e0e0;
+	font: inherit;
+}
+
+#demo input::placeholder,
+#demo textarea::placeholder {
+	color: rgba(255, 255, 255, 0.4);
+}
+
+#demo input:focus,
+#demo select:focus,
+#demo textarea:focus {
+	outline: none;
+	border-color: rgba(97, 218, 251, 0.6);
+	box-shadow: 0 0 0 2px rgba(97, 218, 251, 0.2);
+}
