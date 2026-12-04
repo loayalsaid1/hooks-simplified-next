@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hooks Simplified
 
-## Getting Started
+Interactive demos, source code, and personal notes for every React hook — both the built-in hooks (`useContext`, `useRef`, `useMemo`, `useCallback`, `useReducer`, `useTransition`, `useDeferredValue`, `useLayoutEffect`, `useDebugValue`, `useImperativeHandle`, `useId`) and a collection of custom hooks (`useLocalStorage`, `useToggle`, `useDebounce`, `useAsync`, `useFetch`, `useScript`, and more).
 
-First, run the development server:
+Ported from the original [Create React App](https://github.com/loayalsaid1/hooks-simplified) version to **Next.js 16 (App Router) + TypeScript + Tailwind CSS v4 + shadcn/ui (Base UI)**.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Features
+
+- **Live demos** — every hook has a runnable example you can poke at in the browser
+- **Source code browser** — the actual implementation files for each hook, served locally (no GitHub API calls at runtime)
+- **Personal notes** — markdown notes per hook, syntax-highlighted
+- **Video & links** — embedded YouTube tutorials plus links to official docs and blog articles
+- **Client-side data fetching** via [TanStack Query](https://tanstack.com/query) with per-hook caching
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org) (App Router, Turbopack) — the page is statically prerendered for SEO
+- TypeScript
+- Tailwind CSS v4 + [shadcn/ui](https://ui.shadcn.com) (Base UI preset: `button`, `card`, `badge`, `separator`)
+- [TanStack Query](https://tanstack.com/query) for client-side fetching
+- [react-syntax-highlighter](https://github.com/react-syntax-highlighter/react-syntax-highlighter) for code/notes display
+
+## Project structure
+
+```
+src/
+├── app/
+│   ├── api/hook-source/route.ts   # GET ?hook=<name> → source files for a hook (fs-backed)
+│   ├── demo.css                   # element styles inherited by the ported demos (scoped to #demo)
+│   ├── layout.tsx                 # root layout + SEO metadata
+│   ├── page.tsx                   # single-page app shell
+│   └── globals.css                # Tailwind + shadcn theme tokens
+├── components/                    # app UI (hook picker, sections, providers)
+│   └── ui/                        # shadcn components
+├── lib/
+│   ├── hook-meta.ts               # hook metadata (isomorphic — used by API route too)
+│   └── hooks.tsx                  # client registry: hook name → demo component
+├── use<HookName>/                 # built-in hook demos (Main.tsx + helpers)
+└── customHooks/<name>/            # custom hook demos (Main.tsx + <name>.hook.ts)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Notes live in `public/notes/<hookName>.txt` and are fetched at runtime.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Getting started
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+```
 
-## Learn More
+Other scripts:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm build      # production build
+pnpm start      # serve the production build
+pnpm lint       # eslint
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Adding a hook
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create `src/useMyHook/Main.tsx` (or `src/customHooks/useMyHook/` for a custom hook, with a `useMyHook.hook.ts`)
+2. Add an entry to `hookMeta` in `src/lib/hook-meta.ts` (`isCustomHook`, `videoLink`, and optionally `documentation`/`hookBlogArticle`)
+3. Register the demo component in `src/lib/hooks.tsx`
 
-## Deploy on Vercel
+The code browser, notes section, and video section pick it up automatically.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Notes on the port
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The demo folders intentionally keep their original teaching-style code (refs during render, `setState` in effects, etc.). ESLint rules that would flag those patterns are relaxed for `src/use*/` and `src/customHooks/` only — see `eslint.config.mjs`.
+- `tsconfig.json` has `strict: false` to keep the ported demo code readable; new app code is still fully typed.
+- Browser APIs (`localStorage`, `navigator`, `window`) are guarded so pages server-render without hydration errors.
