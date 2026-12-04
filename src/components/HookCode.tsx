@@ -4,6 +4,8 @@ import { useContext } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { hookContext } from "./MainHooksComponent";
 import SourceCodeFile from "./SourceCodeFile";
+import HookSection from "./HookSection";
+import Subtitle from "./Subtitle";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 interface SourceFile {
@@ -16,15 +18,15 @@ export default function HookCode() {
 	const hookName = context?.hookName;
 
 	return (
-		<section id="code">
-			<h5 className="subtitle">👩‍💻 Hook Code</h5>
+		<HookSection id="code">
+			<Subtitle className="mb-4 text-neutral-100 text-2xl">👩‍💻 Hook Code</Subtitle>
 			<p>
 				This is <strong>{hookName}</strong> hook. Your anchor is <em>Main.tsx</em>
 			</p>
-			<div className="source-code">
+			<div className="mt-6">
 				{hookName && <HookSourceFiles key={hookName} hookName={hookName} />}
 			</div>
-		</section>
+		</HookSection>
 	);
 }
 

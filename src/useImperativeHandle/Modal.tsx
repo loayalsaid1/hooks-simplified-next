@@ -28,7 +28,7 @@ function Modal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }, re
 			</div>
 			<div className="body">
 				<div>Do you confirm</div>
-				<div className="buttons">
+				<div className="buttons flex flex-wrap justify-center gap-2 mt-0.5 mb-8">
 					<button ref={confirmRef}>Confirm</button>
 					<button ref={denyRef}>Deny</button>
 				</div>

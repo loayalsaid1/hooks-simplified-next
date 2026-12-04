@@ -13,7 +13,11 @@ export default function SourceCodeFile({ fileName, content }: SourceCodeFileProp
 			<Badge variant="secondary" className="mb-2">
 				{fileName}
 			</Badge>
-			<SyntaxHighlighter language="javascript" style={vscDarkPlus}>
+			<SyntaxHighlighter
+				language="javascript"
+				style={vscDarkPlus}
+				customStyle={{ maxHeight: "30rem", marginTop: "1rem", borderRadius: "8px", overflow: "hidden" }}
+			>
 				{content}
 			</SyntaxHighlighter>
 		</div>

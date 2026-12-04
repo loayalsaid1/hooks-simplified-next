@@ -3,6 +3,8 @@
 import { useContext } from "react";
 import { hookContext } from "./MainHooksComponent";
 import { hooks } from "@/lib/hooks";
+import HookSection from "./HookSection";
+import Subtitle from "./Subtitle";
 
 export default function HookDemo() {
 	const context = useContext(hookContext);
@@ -12,11 +14,11 @@ export default function HookDemo() {
 	if (!Main) return null;
 
 	return (
-		<section id="demo" style={{ border: "1px solid wheat", padding: "1rem", marginBlock: "1rem" }}>
-			<h5 className="subtitle">
+		<HookSection id="demo" className="border border-[#f5deb3]">
+			<Subtitle className="mb-4 text-neutral-100 text-2xl">
 				🛠<strong>{hookName}</strong> Demo
-			</h5>
+			</Subtitle>
 			<Main />
-		</section>
+		</HookSection>
 	);
 }

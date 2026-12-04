@@ -117,6 +117,16 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+@theme {
+  --color-night: #2e3440;
+  --font-app: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+
+  --color-hook-react-edge: rgb(97 218 251 / 0.3);
+  --color-hook-react-edge-hover: rgb(97 218 251 / 0.5);
+  --color-hook-custom-edge: rgb(255 152 0 / 0.3);
+  --color-hook-custom-edge-hover: rgb(255 152 0 / 0.5);
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -127,4 +137,33 @@
   html {
     @apply font-sans;
   }
+}
+
+/* Brand gradients — defined once here so components use semantic names
+   instead of repeating long linear-gradient() strings. */
+
+@utility bg-hook-react {
+  background-image: linear-gradient(45deg, rgb(97 218 251 / 0.25), rgb(118 75 188 / 0.5));
+}
+@utility bg-hook-react-hover {
+  background-image: linear-gradient(45deg, rgb(97 218 251 / 0.38), rgb(118 75 188 / 0.58));
+}
+@utility bg-hook-custom {
+  background-image: linear-gradient(45deg, rgb(255 152 0 / 0.25), rgb(255 87 0 / 0.5));
+}
+@utility bg-hook-custom-hover {
+  background-image: linear-gradient(45deg, rgb(255 152 0 / 0.38), rgb(255 87 0 / 0.58));
+}
+
+@utility bg-hook-section-demo {
+  background-image: linear-gradient(135deg, rgb(40 50 80 / 0.8), rgb(20 30 60 / 0.8));
+}
+@utility bg-hook-section-code {
+  background-image: linear-gradient(135deg, rgb(40 60 80 / 0.8), rgb(20 40 60 / 0.8));
+}
+@utility bg-hook-section-notes {
+  background-image: linear-gradient(135deg, rgb(60 50 80 / 0.8), rgb(40 30 60 / 0.8));
+}
+@utility bg-hook-section-video {
+  background-image: linear-gradient(135deg, rgb(80 40 60 / 0.8), rgb(60 20 40 / 0.8));
 }

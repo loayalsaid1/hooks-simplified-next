@@ -27,7 +27,11 @@ export default function HookNotesContent({ hookName }: { hookName: string }) {
 	if (data === undefined) return null;
 
 	return (
-		<SyntaxHighlighter language="markdown" style={nightOwl}>
+		<SyntaxHighlighter
+			language="markdown"
+			style={nightOwl}
+			customStyle={{ maxHeight: "30rem", marginTop: "1rem", borderRadius: "8px", overflow: "hidden" }}
+		>
 			{data}
 		</SyntaxHighlighter>
 	);

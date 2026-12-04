@@ -15,17 +15,17 @@ export default function Hook() {
 	return (
 		<div className="hook-details">
 			<h1>{hookName}</h1>
-			<nav className="buttons">
-				<Button variant="outline" render={<a href="#demo" />}>
+			<nav className="text-slate-800 mt-2 mb-8 flex flex-wrap justify-center gap-2">
+				<Button variant="outline" nativeButton={false} render={<a href="#demo" />}>
 					🛠 Demo
 				</Button>
-				<Button variant="outline" render={<a href="#code" />}>
+				<Button variant="outline" nativeButton={false} render={<a href="#code" />}>
 					👩‍💻 Code
 				</Button>
-				<Button variant="outline" render={<a href="#notes" />}>
+				<Button variant="outline" nativeButton={false} render={<a href="#notes" />}>
 					📝 Notes
 				</Button>
-				<Button variant="outline" render={<a href="#video" />}>
+				<Button variant="outline" nativeButton={false} render={<a href="#video" />}>
 					📺 Video
 				</Button>
 			</nav>
